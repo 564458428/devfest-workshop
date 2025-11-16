@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTools 调试指南</title>
+    <style>
+        body {
+            font-family: 'Google Sans', 'Roboto', sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #202124;
+        }
+        h1 { color: #1a73e8; margin-bottom: 30px; }
+        h2 { color: #4285f4; margin-top: 30px; }
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #4285f4;
+            border-radius: 4px;
+        }
+        .step h3 { margin-top: 0; color: #202124; }
+        code {
+            background: #e8f0fe;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .tip {
+            background: #e8f5e9;
+            border-left: 4px solid #34a853;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #fef7e0;
+            border-left: 4px solid #fbbc04;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        button {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #1557b0; }
+        #console-output {
+            background: #202124;
+            color: #e8eaed;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            margin: 15px 0;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛠️ Chrome DevTools 调试指南</h1>
+    
+    <div class="tip">
+        <strong>💡 提示：</strong> 按 <code>F12</code> 或 <code>Cmd+Option+I</code> (Mac) / <code>Ctrl+Shift+I</code> (Windows) 打开 Chrome DevTools
+    </div>
+
+    <h2>1. 元素检查 (Elements)</h2>
+    <div class="step">
+        <h3>检查页面结构</h3>
+        <p>在 DevTools 中打开 Elements 面板，你可以：</p>
+        <ul>
+            <li>查看和编辑 HTML 结构</li>
+            <li>实时修改 CSS 样式</li>
+            <li>检查元素的盒模型</li>
+            <li>查看应用的样式规则</li>
+        </ul>
+        <button onclick="highlightElement()">高亮显示这个按钮</button>
+    </div>
+
+    <h2>2. 控制台 (Console)</h2>
+    <div class="step">
+        <h3>JavaScript 调试</h3>
+        <p>控制台可以执行 JavaScript 代码并查看输出：</p>
+        <button onclick="testConsole()">测试控制台输出</button>
+        <button onclick="testError()">测试错误信息</button>
+        <button onclick="testWarning()">测试警告信息</button>
+        <div id="console-output"></div>
+    </div>
+
+    <h2>3. 网络 (Network)</h2>
+    <div class="step">
+        <h3>监控网络请求</h3>
+        <p>Network 面板显示所有的网络请求：</p>
+        <ul>
+            <li>HTML、CSS、JavaScript 文件的加载时间</li>
+            <li>图片和字体资源</li>
+            <li>API 请求和响应</li>
+        </ul>
+        <button onclick="makeRequest()">发起测试请求</button>
+        <div class="warning">
+            <strong>⚠️ 注意：</strong> 刷新页面 (F5) 后可以看到完整的加载过程
+        </div>
+    </div>
+
+    <h2>4. 性能 (Performance)</h2>
+    <div class="step">
+        <h3>性能分析</h3>
+        <p>Performance 面板可以记录和分析页面性能：</p>
+        <ol>
+            <li>点击录制按钮 ⏺️</li>
+            <li>与页面交互（滚动、点击等）</li>
+            <li>停止录制</li>
+            <li>查看性能火焰图和时间线</li>
+        </ol>
+        <button onclick="heavyTask()">执行耗时任务</button>
+    </div>
+
+    <h2>5. Lighthouse</h2>
+    <div class="step">
+        <h3>网站质量审计</h3>
+        <p>Lighthouse 可以生成网站质量报告：</p>
+        <ul>
+            <li>性能 (Performance)</li>
+            <li>可访问性 (Accessibility)</li>
+            <li>最佳实践 (Best Practices)</li>
+            <li>SEO</li>
+            <li>PWA</li>
+        </ul>
+        <div class="tip">
+            在 DevTools 中找到 Lighthouse 标签，点击 "Generate report" 生成报告
+        </div>
+    </div>
+
+    <h2>6. 响应式设计测试</h2>
+    <div class="step">
+        <h3>设备模拟</h3>
+        <p>点击 DevTools 工具栏的设备图标 📱 或按 <code>Cmd+Shift+M</code> (Mac) / <code>Ctrl+Shift+M</code> (Windows)</p>
+        <ul>
+            <li>测试不同屏幕尺寸</li>
+            <li>模拟移动设备</li>
+            <li>测试触摸事件</li>
+            <li>模拟网络速度</li>
+        </ul>
+    </div>
+
+    <h2>7. 常用快捷键</h2>
+    <div class="step">
+        <ul>
+            <li><code>Cmd+Option+I</code> / <code>Ctrl+Shift+I</code> - 打开/关闭 DevTools</li>
+            <li><code>Cmd+Option+C</code> / <code>Ctrl+Shift+C</code> - 元素选择器</li>
+            <li><code>Cmd+Option+J</code> / <code>Ctrl+Shift+J</code> - 打开控制台</li>
+            <li><code>Cmd+K</code> / <code>Ctrl+L</code> - 清空控制台</li>
+            <li><code>Cmd+Shift+M</code> / <code>Ctrl+Shift+M</code> - 设备模拟</li>
+        </ul>
+    </div>
+
+    <div class="tip">
+        <strong>🎯 实践建议：</strong>
+        <ol>
+            <li>打开你的 DevFest 网站首页</li>
+            <li>使用 Elements 面板检查导航栏样式</li>
+            <li>在 Console 中运行: <code>document.querySelectorAll('.card').length</code></li>
+            <li>在 Network 面板中刷新页面，查看资源加载</li>
+            <li>使用 Lighthouse 生成性能报告</li>
+            <li>测试响应式设计在不同设备上的表现</li>
+        </ol>
+    </div>
+
+    <script>
+        function highlightElement() {
+            console.log('✅ 元素已在 DevTools 中高亮显示');
+            console.log('💡 提示：在 Elements 面板中可以看到这个按钮的 HTML 和 CSS');
+        }
+
+        function testConsole() {
+            console.log('📝 这是一条普通日志');
+            console.log('🎨 样式化输出:', { 
+                name: '洗衣机', 
+                role: '交互设计师',
+                interests: ['AI编程', 'DevTools', 'MCP']
+            });
+            updateOutput('✅ 控制台输出成功！查看 Console 面板');
+        }
+
+        function testError() {
+            console.error('❌ 这是一条错误信息');
+            updateOutput('❌ 错误信息已输出到控制台');
+        }
+
+        function testWarning() {
+            console.warn('⚠️ 这是一条警告信息');
+            updateOutput('⚠️ 警告信息已输出到控制台');
+        }
+
+        function makeRequest() {
+            fetch('https://api.github.com/users/github')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('🌐 API 请求成功:', data);
+                    updateOutput('✅ 网络请求完成！查看 Network 面板');
+                })
+                .catch(error => {
+                    console.error('❌ 请求失败:', error);
+                });
+        }
+
+        function heavyTask() {
+            console.time('耗时任务');
+            updateOutput('⏳ 执行耗时任务中...');
+            
+            // 模拟耗时操作
+            let result = 0;
+            for (let i = 0; i < 10000000; i++) {
+                result += Math.sqrt(i);
+            }
+            
+            console.timeEnd('耗时任务');
+            updateOutput('✅ 任务完成！查看 Performance 面板分析性能');
+        }
+
+        function updateOutput(message) {
+            const output = document.getElementById('console-output');
+            const time = new Date().toLocaleTimeString();
+            output.innerHTML += `[${time}] ${message}\n`;
+        }
+
+        // 页面加载时的欢迎信息
+        console.log('%c🎉 欢迎使用 Chrome DevTools！', 'color: #4285f4; font-size: 20px; font-weight: bold;');
+        console.log('%c这是你的 DevFest Workshop 调试指南', 'color: #34a853; font-size: 14px;');
+        console.log('💡 尝试运行以下命令：');
+        console.log('   document.querySelector(".hero h1").textContent');
+        console.log('   document.querySelectorAll(".card")');
+        console.log('   window.location.href');
+    </script>
+</body>
+</html>
